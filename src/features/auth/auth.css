@@ -1,0 +1,278 @@
+/* MuseFlow Auth Pages — 与首页统一的暗金风格 */
+
+.mf-auth {
+  /* 强制使用暗金主题，覆盖 shadcn CSS 变量 */
+  --background: oklch(0.14 0.005 240);
+  --foreground: oklch(0.93 0.012 80);
+  --card: oklch(0.16 0.007 240);
+  --card-foreground: oklch(0.93 0.012 80);
+  --border: oklch(0.24 0.008 240);
+  --input: oklch(0.2 0.008 240);
+  --primary: oklch(0.72 0.12 75);
+  --primary-foreground: oklch(0.1 0.03 75);
+  --muted: oklch(0.2 0.008 240);
+  --muted-foreground: oklch(0.6 0.01 80);
+  --ring: oklch(0.72 0.12 75 / 0.3);
+  --destructive: oklch(0.65 0.18 25);
+
+  /* 设计 token */
+  --mf-bg: #191b1d;
+  --mf-gold: #c9a86c;
+  --mf-gold-glow: rgba(201, 168, 108, 0.14);
+  --mf-cyan-glow: rgba(114, 196, 216, 0.08);
+  --mf-ivory: #f0ece3;
+  --mf-ivory-dim: #938e86;
+  --mf-border-raw: #2c3033;
+  --mf-font-display: 'Cormorant Garamond', Georgia, serif;
+  --mf-font-body: 'DM Sans', 'Manrope', sans-serif;
+
+  min-height: 100svh;
+  background-color: var(--mf-bg);
+  color: var(--mf-ivory);
+  font-family: var(--mf-font-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.25rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景光晕 */
+.mf-auth::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 500px;
+  height: 400px;
+  background: radial-gradient(ellipse, var(--mf-gold-glow) 0%, transparent 65%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.mf-auth::after {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  left: -8%;
+  width: 400px;
+  height: 300px;
+  background: radial-gradient(ellipse, var(--mf-cyan-glow) 0%, transparent 65%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+/* 噪点纹理 */
+.mf-auth-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  background-size: 200px;
+  pointer-events: none;
+}
+
+/* 内容区域 */
+.mf-auth-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  animation: mf-auth-up 0.6s ease both;
+}
+
+@keyframes mf-auth-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 顶部 header */
+.mf-auth-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  background: rgba(25, 27, 29, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Logo 区域 */
+.mf-auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--mf-ivory);
+}
+
+.mf-auth-logo-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* 标题区 */
+.mf-auth-header {
+  text-align: center;
+}
+
+.mf-auth-title {
+  font-family: var(--mf-font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--mf-ivory);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.mf-auth-subtitle {
+  font-size: 0.9rem;
+  color: var(--mf-ivory-dim);
+  line-height: 1.5;
+}
+
+/* 表单卡片 */
+.mf-auth-card {
+  width: 100%;
+  background: rgba(30, 33, 36, 0.7);
+  border: 1px solid var(--mf-border-raw);
+  border-radius: 14px;
+  padding: 2rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 覆盖 shadcn Input 样式 */
+.mf-auth input[type='email'],
+.mf-auth input[type='text'],
+.mf-auth input[type='password'] {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  border-color: #2c3033 !important;
+  color: var(--mf-ivory) !important;
+  font-family: var(--mf-font-body) !important;
+}
+
+.mf-auth input[type='email']:focus,
+.mf-auth input[type='text']:focus,
+.mf-auth input[type='password']:focus {
+  border-color: rgba(201, 168, 108, 0.5) !important;
+  box-shadow: 0 0 0 2px rgba(201, 168, 108, 0.12) !important;
+  outline: none !important;
+}
+
+.mf-auth input::placeholder {
+  color: rgba(147, 142, 134, 0.6) !important;
+}
+
+/* Label 颜色 */
+.mf-auth label {
+  color: oklch(0.8 0.01 80) !important;
+  font-family: var(--mf-font-body) !important;
+  font-size: 0.875rem !important;
+}
+
+/* 提交按钮：金色渐变 */
+.mf-auth button[type='submit'],
+.mf-auth .mf-auth-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #c9a86c, #ddb96e) !important;
+  color: #18120a !important;
+  font-weight: 600 !important;
+  font-family: var(--mf-font-body) !important;
+  border: none !important;
+  transition:
+    opacity 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s !important;
+  box-shadow: 0 0 28px rgba(201, 168, 108, 0.2) !important;
+}
+
+.mf-auth button[type='submit']:hover:not(:disabled) {
+  opacity: 0.92 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 0 40px rgba(201, 168, 108, 0.28) !important;
+}
+
+.mf-auth button[type='submit']:disabled {
+  opacity: 0.6 !important;
+}
+
+/* Error 消息 */
+.mf-auth [role='alert'],
+.mf-auth .text-destructive {
+  color: oklch(0.7 0.15 25) !important;
+}
+
+/* 底部链接文字 */
+.mf-auth-footer {
+  font-size: 0.85rem;
+  color: var(--mf-ivory-dim);
+  text-align: center;
+}
+
+.mf-auth-footer a {
+  color: var(--mf-gold);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.15s;
+}
+
+.mf-auth-footer a:hover {
+  opacity: 0.8;
+}
+
+/* 服务条款 */
+.mf-auth-terms {
+  font-size: 0.78rem;
+  color: rgba(147, 142, 134, 0.6);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.mf-auth-terms a {
+  color: rgba(201, 168, 108, 0.6);
+  text-decoration: none;
+}
+
+.mf-auth-terms a:hover {
+  color: var(--mf-gold);
+}
+
+/* 分隔线 */
+.mf-auth-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--mf-border-raw), transparent);
+}
+
+/* logo-mark 在 auth 页面内的样式补充 */
+.mf-auth .mf-logo-mark {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #c9a86c, #e8c990);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
